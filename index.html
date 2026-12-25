@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duel Links Wrapped 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- Top Controls (not included in PNG export) -->
+  <div class="toolbar" role="region" aria-label="Controls">
+    <div class="toolbar-group">
+      <button id="btnDownloadPng" class="btn btn-primary" type="button">
+        Download PNG
+      </button>
+      <button id="btnCleanPreview" class="btn" type="button" aria-pressed="false">
+        Clean Preview: Off
+      </button>
+    </div>
+    <div class="toolbar-group toolbar-hide-in-clean">
+      <button id="btnResetAll" class="btn btn-danger" type="button">
+        Reset All
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Poster Content -->
+  <main class="poster" id="poster">
+    <h1 class="poster-title">
+      <img id="titleLogoImg" class="heading-logo heading-logo-main" alt="Yu-Gi-Oh! Duel Links Logo" />
+      <span>Duel Links Wrapped 2026</span>
+    </h1>
+
+    <section aria-label="Monthly Decks">
+      <div id="monthlyGrid" class="monthly-grid"></div>
+    </section>
+
+    <section aria-label="KC Cup and WCQ">
+      <h2 class="section-heading">
+        <img id="kcLogoImg" class="heading-logo heading-logo-kc" alt="KC Cup Logo" />
+        <span>KC Cup &amp; WCQ</span>
+      </h2>
+      <div id="eventsGrid" class="events-grid"></div>
+    </section>
+
+    <footer class="poster-footer">
+      <span>Card data from YGOPRODeck. | Created by</span>
+      <a
+        id="footerXLink"
+        class="footer-author"
+        href="https://x.com/aa_ygodl"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visit aa_ygodl on X"
+      >
+        <svg class="footer-x-logo" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>aa_ygodl</span>
+        <img id="footerAvatarImg" class="footer-avatar" alt="AA Archon Emblem" />
+      </a>
+      <span>|</span>
+      <span class="footer-org">DLPH 🇵🇭</span>
+    </footer>
+  </main>
+
+  <!-- Card Picker & Details Modal -->
+  <div id="cardModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="cardModalTitle" class="modal-title">Select Card</h3>
+        <button id="btnCloseCardModal" class="modal-close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button id="tabSearch" class="tab-btn active" type="button" role="tab" aria-selected="true">Search Card</button>
+        <button id="tabDetails" class="tab-btn" type="button" role="tab" aria-selected="false">Card Details</button>
+      </div>
+      <div class="modal-body">
+        <div id="panelSearch">
+          <div class="search-row">
+            <input
+              id="cardSearchInput"
+              class="search-input"
+              type="text"
+              placeholder="Search Yu-Gi-Oh! card name (e.g., Dark Magician, Swordsoul)..."
+              autocomplete="off"
+            />
+            <button id="btnModalClear" class="btn btn-danger" type="button">Clear</button>
+          </div>
+          <div id="searchStatus" class="search-status">Type at least 2 characters to search YGOPRODeck.</div>
+          <div id="searchResults" class="search-results"></div>
+        </div>
+
+        <div id="panelDetails" style="display: none;">
+          <div id="detailsContent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export PNG Ready Modal -->
+  <div id="exportModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="exportModalTitle" class="modal-title">Your PNG is Ready!</h3>
+        <button id="btnCloseExportModal" class="modal-close" type="button" aria-label="Close export modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img id="exportPreviewImg" class="export-preview-img" alt="Exported Duel Links Wrapped 2026 PNG preview" />
+        <div class="export-actions">
+          <button id="btnDownloadAgain" class="btn btn-primary" type="button">Download PNG Again</button>
+          <button id="btnCopyPng" class="btn" type="button">Copy Image</button>
+          <button id="btnOpenNewTab" class="btn" type="button">Open in New Tab</button>
+        </div>
+        <p id="exportHint" class="export-hint">Tip: You can also right-click (or long-press on mobile) the preview above to save directly.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optimized Modular Class Scripts (file:// & HTTP compatible) -->
+  <script defer src="src/config/LogoAssets.js"></script>
+  <script defer src="src/config/AppConfig.js"></script>
+  <script defer src="src/services/StorageManager.js"></script>
+  <script defer src="src/services/YgoApiClient.js"></script>
+  <script defer src="src/ui/GridRenderer.js"></script>
+  <script defer src="src/ui/CardModalController.js"></script>
+  <script defer src="src/export/CanvasPosterExporter.js"></script>
+  <script defer src="src/App.js"></script>
+</body>
+</html>
